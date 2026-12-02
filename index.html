@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Editor de imágenes por capas en el navegador: recorte, pintura, ajustes, filtros y exportación local.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>PhotoLab, editor de imágenes</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg aria-hidden="true" xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%234c8dff%22/></svg>">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol>
+  <symbol id="i-marquee" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-lasso" viewBox="0 0 24 24"><path d="M4 13c0-5 4-8 8-8s8 3 8 7-3 6-7 6c-2 0-3-1-3-2s2-2 4-2c3 0 4 1 4 3 0 1-1 2-2 2"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20 15 9M13 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3ZM19 13l.7 1.8L21.5 16l-1.8.7L19 18.5l-.7-1.8L16.5 16l1.8-.7L19 13Z"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol>
+  <symbol id="i-picker" viewBox="0 0 24 24"><path d="m14 7 3 3M5 19l1-4 9-9 3 3-9 9-4 1ZM14 10l-4 4"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M15 4 20 9 10 19H5v-5L15 4ZM13 6l5 5"/></symbol>
+  <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m4 15 6-11 11 6-6 11H8l-4-6Z"/><path d="m10 9 8 4"/></symbol>
+  <symbol id="i-fill" viewBox="0 0 24 24"><path d="m4 12 7-8 8 8-7 8-8-8ZM19 15c1 2 1 3 0 4s-2 1-3 0"/></symbol>
+  <symbol id="i-gradient" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 11h16M4 15h16" opacity=".5"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></symbol>
+  <symbol id="i-shape" viewBox="0 0 24 24"><path d="M4 5h9v9H4z"/><circle cx="16" cy="16" r="4"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 13V6a1.5 1.5 0 0 1 3 0v6M10 12V5a1.5 1.5 0 0 1 3 0v7M13 12V7a1.5 1.5 0 0 1 3 0v7M16 13v-3a1.5 1.5 0 0 1 3 0v4c0 4-3 6-6 6-2 0-3-1-4-2l-3-4c-.6-1 0-2 1-2 .6 0 1 .3 1.5 1L9 15"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.2A9.6 9.6 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6M6.2 7.5A16 16 0 0 0 2 12s3.5 6 10 6c1.6 0 3-.4 4.2-1"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-dup" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M15 9V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24"><path d="M12 3v8M8 7l4 4 4-4M4 19h16M6 15h12"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h9a6 6 0 0 1 0 12H9"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 7 5 5-5 5M20 12h-9a6 6 0 0 0 0 12h4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 4v6h6V4M8 20v-6h8v6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">Photo<span>Lab</span></div>
+  <nav class="menu" id="menu">
+    <button data-menu="file">Archivo</button>
+    <button data-menu="edit">Edición</button>
+    <button data-menu="image">Imagen</button>
+    <button data-menu="layer">Capa</button>
+    <button data-menu="select">Selección</button>
+    <button data-menu="view">Ver</button>
+  </nav>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="btn-undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer (Ctrl+Z)"><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+  <button class="iconbtn" id="btn-redo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer (Ctrl+Shift+Z)"><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+  <button class="primary" id="btn-save"><svg aria-hidden="true"><use href="#i-save"/></svg> Guardar</button>
+</header>
+
+<div class="options" id="options"></div>
+
+<main class="workspace">
+  <div class="toolrail" id="toolrail">
+    <button data-tool="move" title="Mover (V)" aria-label="Mover (V)"><svg aria-hidden="true"><use href="#i-move"/></svg></button>
+    <button data-tool="marquee" title="Selección rectangular (M)" aria-label="Selección rectangular (M)"><svg aria-hidden="true"><use href="#i-marquee"/></svg></button>
+    <button data-tool="lasso" title="Lazo (L)" aria-label="Lazo (L)"><svg aria-hidden="true"><use href="#i-lasso"/></svg></button>
+    <button data-tool="wand" title="Varita mágica (W)" aria-label="Varita mágica (W)"><svg aria-hidden="true"><use href="#i-wand"/></svg></button>
+    <button data-tool="crop" title="Recortar (C)" aria-label="Recortar (C)"><svg aria-hidden="true"><use href="#i-crop"/></svg></button>
+    <span class="sep"></span>
+    <button data-tool="brush" title="Pincel (B)" aria-label="Pincel (B)"><svg aria-hidden="true"><use href="#i-brush"/></svg></button>
+    <button data-tool="eraser" title="Borrador (E)" aria-label="Borrador (E)"><svg aria-hidden="true"><use href="#i-eraser"/></svg></button>
+    <button data-tool="clone" title="Clonar (S)" aria-label="Clonar (S)"><svg aria-hidden="true"><use href="#i-dup"/></svg></button>
+    <button data-tool="heal" title="Corregir (H)" aria-label="Corregir (H)"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+    <button data-tool="detail" title="Desenfocar / enfocar / dedo (D)" aria-label="Desenfocar / enfocar / dedo (D)"><svg aria-hidden="true"><use href="#i-picker"/></svg></button>
+    <button data-tool="liquify" title="Licuar" aria-label="Licuar"><svg aria-hidden="true"><use href="#i-lasso"/></svg></button>
+    <button data-tool="pen" title="Pluma artística" aria-label="Pluma artística"><svg aria-hidden="true"><use href="#i-brush"/></svg></button>
+    <button data-tool="toning" title="Sobreexponer / subexponer (O)" aria-label="Sobreexponer / subexponer (O)"><svg aria-hidden="true"><use href="#i-mask"/></svg></button>
+    <button data-tool="temper" title="Esponja / temperatura (R)" aria-label="Esponja / temperatura (R)"><svg aria-hidden="true"><use href="#i-gradient"/></svg></button>
+    <button data-tool="replace" title="Reemplazar color (A)" aria-label="Reemplazar color (A)"><svg aria-hidden="true"><use href="#i-fill"/></svg></button>
+    <button data-tool="fill" title="Relleno (G)" aria-label="Relleno (G)"><svg aria-hidden="true"><use href="#i-fill"/></svg></button>
+    <button data-tool="gradient" title="Degradado (D)" aria-label="Degradado (D)"><svg aria-hidden="true"><use href="#i-gradient"/></svg></button>
+    <button data-tool="shape" title="Formas (U)" aria-label="Formas (U)"><svg aria-hidden="true"><use href="#i-shape"/></svg></button>
+    <button data-tool="text" title="Texto (T)" aria-label="Texto (T)"><svg aria-hidden="true"><use href="#i-text"/></svg></button>
+    <span class="sep"></span>
+    <button data-tool="picker" title="Cuentagotas (I)" aria-label="Cuentagotas (I)"><svg aria-hidden="true"><use href="#i-picker"/></svg></button>
+    <button data-tool="hand" title="Mano (H)" aria-label="Mano (H)"><svg aria-hidden="true"><use href="#i-hand"/></svg></button>
+    <button data-tool="zoom" title="Zoom (Z)" aria-label="Zoom (Z)"><svg aria-hidden="true"><use href="#i-zoom"/></svg></button>
+    <div class="colors">
+      <label class="swatch fg" title="Color frontal"><input type="color" id="color-fg" value="#ffffff"><span></span></label>
+      <label class="swatch bg" title="Color de fondo"><input type="color" id="color-bg" value="#000000"><span></span></label>
+      <button id="swap-colors" title="Intercambiar (X)" aria-label="Intercambiar (X)">⇄</button>
+    </div>
+  </div>
+
+  <section class="stage" id="stage">
+    <canvas id="view" role="img" aria-label="Lienzo del documento"></canvas>
+    <canvas id="overlay" aria-hidden="true"></canvas>
+    <div class="zoom-hud">
+      <button id="zoom-out" aria-label="Alejar">−</button>
+      <button id="zoom-fit" aria-label="Ajustar a pantalla">⤢</button>
+      <button id="zoom-in" aria-label="Acercar">+</button>
+    </div>
+    <div class="dropzone" id="dropzone">Suelta una imagen aquí, o pégalas con Ctrl+V</div>
+  </section>
+
+  <aside class="panels">
+    <div class="tabs" id="panel-tabs">
+      <button class="active" data-panel="layers">Capas</button>
+      <button data-panel="adjust">Ajustes</button>
+      <button data-panel="history">Historial</button>
+      <button data-panel="filters">Filtros</button>
+    </div>
+
+    <div class="panel" data-panel="layers">
+      <div class="layer-props">
+        <label>Fusión
+          <select id="blend">
+            <option value="source-over">Normal</option>
+            <option value="multiply">Multiplicar</option>
+            <option value="screen">Trama</option>
+            <option value="overlay">Superponer</option>
+            <option value="darken">Oscurecer</option>
+            <option value="lighten">Aclarar</option>
+            <option value="color-dodge">Sobreexponer color</option>
+            <option value="color-burn">Subexponer color</option>
+            <option value="hard-light">Luz fuerte</option>
+            <option value="soft-light">Luz suave</option>
+            <option value="difference">Diferencia</option>
+            <option value="exclusion">Exclusión</option>
+            <option value="hue">Tono</option>
+            <option value="saturation">Saturación</option>
+            <option value="color">Color</option>
+            <option value="luminosity">Luminosidad</option>
+          </select>
+        </label>
+        <label>Opacidad <output id="opacity-out">100%</output>
+          <input type="range" id="opacity" min="0" max="100" value="100">
+        </label>
+      </div>
+      <ul class="layers" id="layerlist"></ul>
+      <div class="layer-actions">
+        <button id="layer-add" title="Nueva capa" aria-label="Nueva capa"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <button id="layer-dup" title="Duplicar capa" aria-label="Duplicar capa"><svg aria-hidden="true"><use href="#i-dup"/></svg></button>
+        <button id="layer-mask" title="Añadir máscara" aria-label="Añadir máscara"><svg aria-hidden="true"><use href="#i-mask"/></svg></button>
+        <button id="layer-merge" title="Combinar hacia abajo" aria-label="Combinar hacia abajo"><svg aria-hidden="true"><use href="#i-merge"/></svg></button>
+        <button id="layer-del" title="Eliminar capa" aria-label="Eliminar capa"><svg aria-hidden="true"><use href="#i-trash"/></svg></button>
+      </div>
+    </div>
+
+    <div class="panel hidden" data-panel="adjust">
+      <div class="adjust-list" id="adjust-list"></div>
+      <div class="adjust-actions">
+        <button class="ghost" id="adjust-reset">Restablecer</button>
+        <button class="primary" id="adjust-apply">Aplicar</button>
+      </div>
+      <p class="hint">Los ajustes se previsualizan en vivo sobre la capa activa.</p>
+    </div>
+
+    <div class="panel hidden" data-panel="filters">
+      <label>Familia
+        <select id="filter-family">
+          <option value="filter">Filtro</option>
+          <option value="adjustment">Ajuste</option>
+        </select>
+      </label>
+      <label>Efecto <select id="filter-name"></select></label>
+      <div class="adjust-list" id="filter-options"></div>
+      <button class="primary" id="filter-apply">Aplicar efecto</button>
+    </div>
+
+    <div class="panel hidden" data-panel="history">
+      <ul class="history" id="historylist"></ul>
+    </div>
+  </aside>
+</main>
+
+<footer class="statusbar">
+  <span id="stat-size">Sin documento</span>
+  <span id="stat-zoom">100%</span>
+  <span id="stat-pos">0, 0</span>
+  <span class="spacer"></span>
+  <span id="stat-hint">Abre una imagen para empezar</span>
+</footer>
+
+<input type="file" id="file-input" accept="image/*,.psd,.tif,.tiff" hidden>
+
+<dialog id="dlg-new">
+  <form method="dialog" class="dlg">
+    <h2>Nuevo documento</h2>
+    <div class="row"><label>Ancho <input type="number" id="new-w" value="1600" min="1" max="12000"></label>
+    <label>Alto <input type="number" id="new-h" value="1000" min="1" max="12000"></label></div>
+    <label class="row">Fondo
+      <select id="new-bg">
+        <option value="white">Blanco</option>
+        <option value="transparent">Transparente</option>
+        <option value="fg">Color frontal</option>
+      </select>
+    </label>
+    <menu><button value="cancel" class="ghost">Cancelar</button><button value="ok" class="primary" id="new-ok">Crear</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-size">
+  <form method="dialog" class="dlg">
+    <h2>Redimensionar imagen</h2>
+    <div class="row"><label>Ancho <input type="number" id="size-w" min="1" max="12000"></label>
+    <label>Alto <input type="number" id="size-h" min="1" max="12000"></label></div>
+    <label class="row"><input type="checkbox" id="size-keep" checked> Mantener proporción</label>
+    <menu><button value="cancel" class="ghost">Cancelar</button><button value="ok" class="primary" id="size-ok">Aplicar</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-export">
+  <form method="dialog" class="dlg">
+    <h2>Exportar</h2>
+    <label class="row">Formato
+      <select id="exp-format">
+        <option value="image/png">PNG (transparencia)</option>
+        <option value="image/jpeg">JPEG</option>
+        <option value="image/webp">WebP</option>
+        <option value="psd">PSD (capas rasterizadas)</option>
+        <option value="tiff">TIFF</option>
+        <option value="pdf">PDF</option>
+      </select>
+    </label>
+    <label class="row" id="exp-quality-row">Calidad <output id="exp-quality-out">92%</output>
+      <input type="range" id="exp-quality" min="10" max="100" value="92">
+    </label>
+    <p class="hint" id="exp-info"></p>
+    <menu><button value="cancel" class="ghost">Cancelar</button><button value="ok" class="primary" id="exp-ok">Descargar</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-text">
+  <form method="dialog" class="dlg">
+    <h2>Texto</h2>
+    <label class="row">Contenido <input type="text" id="txt-value" placeholder="Escribe aquí"></label>
+    <div class="row">
+      <label>Fuente <select id="txt-font">
+        <option value="Inter, system-ui, sans-serif">Sans</option>
+        <option value="Georgia, serif">Serif</option>
+        <option value="ui-monospace, monospace">Mono</option>
+      </select></label>
+      <label>Tamaño <input type="number" id="txt-size" value="64" min="4" max="800"></label>
+    </div>
+    <div class="row">
+      <label>Color <input type="color" id="txt-color" value="#ffffff"></label>
+      <label>Estilo <select id="txt-weight"><option value="400">Normal</option><option value="700">Negrita</option></select></label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="txt-stroke"> Contorno</label>
+      <label><input type="checkbox" id="txt-shadow"> Sombra</label>
+    </div>
+    <menu><button value="cancel" class="ghost">Cancelar</button><button value="ok" class="primary" id="txt-ok">Colocar</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-shortcuts">
+  <form method="dialog" class="dlg">
+    <h2>Atajos</h2>
+    <div class="shortcuts"><span>Mover, marco, lazo, varita, recorte</span><span>v, m, l, w, c</span><span>Pincel, borrador, relleno, degradado, texto</span><span>b, e, g, d, t</span><span>Formas, cuentagotas, mano, zoom</span><span>u, i, h, z</span><span>Tamaño de pincel</span><span>[ y ]</span><span>Deshacer y rehacer</span><span>ctrl+z, ctrl+shift+z</span><span>Abrir y exportar</span><span>ctrl+o, ctrl+s</span><span>Seleccionar todo y deseleccionar</span><span>ctrl+a, ctrl+d</span><span>Mover el lienzo</span><span>espacio + arrastrar</span><span>Zoom</span><span>ctrl + rueda</span><span>Tomar color con el pincel</span><span>alt + clic</span></div>
+    <menu><button value="ok" class="primary">Cerrar</button></menu>
+  </form>
+</dialog>
+
+<script src="vendor/ag-psd.bundle.js"></script>
+<script src="vendor/utif.bundle.js"></script>
+<script src="vendor/pdf-lib.bundle.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

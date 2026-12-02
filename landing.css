@@ -1,0 +1,119 @@
+/* Hallmark · checked: 2026-12-02 · genre: modern-minimal (inferred)
+ * floor: 0 FAIL · fixed: 12 (2a, 7a, 19, 33, 34, 48, 63, 67, 75) · structural: 0
+ * built: the project · redesign: polish · v2.0.0 */
+
+:root {
+  --paper: #0f1218;
+  --surface: #161b22;
+  --surface-2: #1d232c;
+  --ink: #eef1f6;
+  --ink-paper: #f6f8fc;
+  --muted: #a2abbc;
+  --line: #2c3441;
+  --accent: #2f6fd0;
+  --accent-hover: #275fbf;
+  --accent-ink: #f6f8fc;
+  --warm: #e0a458;
+  --halo: rgba(47, 111, 208, .18);
+  --shadow: 0 24px 60px rgba(0, 0, 0, .38);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --measure: 62ch;
+  --radius: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 104px;
+  --pressed: #24539f;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  background:
+    radial-gradient(900px 480px at 82% -8%, var(--halo), transparent 62%),
+    var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 var(--font-body);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: inherit; }
+.wrap { width: min(1240px, 92vw); margin: 0 auto; }
+
+header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-5) 0; }
+.brand { font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
+.brand span { color: var(--accent-hover); }
+.headnote { color: var(--muted); font-size: 13px; }
+
+main { flex: 1; padding: var(--space-6) 0 var(--space-8); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: var(--space-8); align-items: center; }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 4vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  margin: var(--space-2) 0 var(--space-5);
+  overflow-wrap: break-word;
+  min-width: 0;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.lead { color: var(--muted); font-size: 18px; max-width: 44ch; margin: 0 0 var(--space-6); }
+.actions { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent); color: var(--accent-ink);
+  text-decoration: none; font-weight: 650; padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius); min-height: 46px;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn:active { background: var(--pressed); }
+.btn.secondary { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+.btn.secondary:hover { background: var(--surface-2); }
+.meta { color: var(--muted); font-size: 13px; margin: var(--space-4) 0 0; max-width: 48ch; }
+
+figure { margin: 0; }
+.shot {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface);
+}
+figcaption { color: var(--muted); font-size: 12px; margin-top: var(--space-2); }
+
+.features { margin-top: var(--space-9); }
+.features h2 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 32px); margin: 0 0 var(--space-5); text-wrap: balance;
+}
+.feature-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
+.feature-list li { padding: var(--space-4) 0; border-top: 1px solid var(--line); }
+.feature-list b { display: block; font-size: 15px; margin-bottom: 2px; }
+.feature-list span { color: var(--muted); font-size: 14px; }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: var(--space-5) 0 var(--space-6);
+  color: var(--muted); font-size: 12px;
+  display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+}
+
+:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  figure { order: -1; }
+  h1 { max-width: 18ch; }
+  .feature-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Editor de imágenes por capas en el navegador. Recorta, pinta, ajusta y exporta sin subir tus archivos.">
+<title>PhotoLab, editor de imágenes por capas</title>
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Photo<span>Lab</span></div>
+    <div class="headnote">Sin cuenta. Los archivos se quedan en tu dispositivo.</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Tus fotos, por capas, en el navegador.</h1>
+        <p class="lead">Recorta, pinta y ajusta sin subir archivos. También en iPad.</p>
+        <div class="actions">
+          <a class="btn" href="index.html">Abrir el editor</a>
+          <a class="btn secondary" href="#funciones">Ver funciones</a>
+        </div>
+        <p class="meta">Sin instalación. El procesado ocurre en el navegador; nada viaja a un servidor.</p>
+      </div>
+
+      <figure>
+        <img class="shot" src="assets/editor-demo.png" width="1440" height="757"
+             alt="El editor PhotoLab con cuatro capas, una forma vectorial y un texto editable."
+             fetchpriority="high" decoding="async">
+        <figcaption>Cuatro capas, una forma y un texto editable en el editor real.</figcaption>
+      </figure>
+    </section>
+
+    <section class="features" id="funciones">
+      <h2>Lo que puedes hacer</h2>
+      <ul class="feature-list">
+        <li><b>Capas y máscaras</b><span>16 modos de fusión, opacidad y máscaras pintables.</span></li>
+        <li><b>Selección precisa</b><span>Marco, lazo, varita, feather y modos añadir o quitar.</span></li>
+        <li><b>Ajustes y filtros</b><span>13 ajustes y 36 filtros, con licuado y bokeh.</span></li>
+        <li><b>Texto y formas</b><span>Capas editables con contorno, sombra y siete formas.</span></li>
+        <li><b>Retoque</b><span>Clonar, corregir, enfocar, sobreexponer y reemplazar color.</span></li>
+        <li><b>Archivos</b><span>Abre PSD y TIFF; exporta PNG, JPEG, WebP, PSD, TIFF y PDF.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>Recreación privada de comportamiento, con recursos propios.</span>
+    <span id="net"></span>
+  </footer>
+</div>
+<script>
+  const net = document.getElementById('net');
+  if (!['localhost', '127.0.0.1'].includes(location.hostname)) net.textContent = location.host;
+</script>
+</body>
+</html>
